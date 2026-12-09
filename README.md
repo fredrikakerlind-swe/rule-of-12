@@ -6,7 +6,7 @@ Regeln: 12 minus klubbans nummer ger hur många delar bollen rullar för varje d
 
 ## Funktioner
 
-- Enheter: yards, feet eller meter
+- Enheter: yards, feet, meter eller egna steg (med inställbar steglängd i cm)
 - Avstånd boll → greenkant, greenkant → flagga och önskad landningspunkt på greenen
 - Stimp (6–14) och lutning (−3 % till +3 %), samt vilken stimp regeln kalibreras för
 - Egen bag: välj vilka klubbor du har (Järn-3 till Järn-9, PW, 50°, 52°, 54°, 56°, 60°). Saknas rätt klubba rekommenderas närmaste och landningspunkten flyttas

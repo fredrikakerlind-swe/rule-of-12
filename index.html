@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rule of 12</title>
+<meta name="claude:search" content="En chippingkalkylator på svenska och engelska, byggd på Paul Runyans Rule of 12: ange avstånd till greenkant och flagga, landningspunkt, stimphastighet och lutning, och få rekommenderad klubba med var bollen ska landa och hur långt den rullar. Visar slaget i profil över en grön green med flagga, en tabell över klubborna i den egna bagen, som man väljer själv och uträkningen steg för steg. Enheter i yards, feet eller meter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a practice tool for the short game
+   IDEA a caddie's yardage-book page: the chip sketched in profile with numbers on it
+   PICTURE side view of the shot: ball, fringe, landing spot, carry arc, roll to the flag, live
+   COLOUR deep fairway green field, pale green surfaces, white, flag red accent; night = same green at dusk
+   TYPE Barlow Condensed 600 for figures and titles + Barlow for text
+   LAYOUT green band: title + big club result, profile drawing full width beneath; then inputs | club table; phone: title, result, picture, inputs, table */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1a12);--ink:light-dark(#0f1f17,#e6f2ea);--mute:light-dark(#4d6157,#9db5a7);--field:light-dark(#0e5a36,#0d3b25);--fieldInk:#f2fbf5;--fieldMute:#b9dcc7;--sky:light-dark(#e3f3e6,#123524);--green:light-dark(#5fb35a,#3f8c45);--green2:light-dark(#79c66f,#4fa055);--fringe:light-dark(#3f8a3f,#2d6a33);--soil:light-dark(#c9b38a,#5a4b33);--panel:light-dark(#f2f8f3,#10261b);--line:light-dark(#cfe0d4,#24452f);--red:#e63b2e;--amber:light-dark(#b7791f,#e0a84a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--field);color:var(--fieldInk);padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between}
+h1,h2,.big,.fig text{font-family:"Barlow Condensed",Barlow,sans-serif}
+h1{font-size:clamp(36px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700}
+.lede{margin:6px 0 0;color:var(--fieldMute);max-width:46ch}
+.res{text-align:right}
+.big{font-size:clamp(44px,8vw,76px);font-weight:700;line-height:1;letter-spacing:-.02em}
+.big small{font-size:.42em;font-weight:600;color:var(--fieldMute);margin-left:.3em}
+.sub{color:var(--fieldMute);font-size:17px}
+.sub b{color:var(--fieldInk);font-weight:600;white-space:nowrap}
+.warn{display:inline-block;margin-top:6px;background:#ffffff1f;border-radius:6px;padding:2px 10px;font-size:15px}
+.warn:empty{display:none}
+.fig{position:relative;height:clamp(200px,28vw,280px);margin-top:20px;border-radius:14px 14px 0 0;overflow:hidden;background:var(--sky)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-size:15px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--sky);stroke-width:4px}
+main.wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px}
+h2{font-size:26px;line-height:1.1;margin:0 0 14px;font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.row{margin-bottom:18px}
+.row:last-child{margin-bottom:0}
+label,.lab{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px;margin-bottom:6px}
+label output,.lab output{font-family:"Barlow Condensed";font-size:19px;white-space:nowrap}
+.hint{color:var(--mute);font-size:14px;margin:4px 0 0}
+.num{display:flex;align-items:center;gap:8px}
+.num input{flex:1}
+input[type=number]{font:inherit;font-size:17px;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.u{color:var(--mute);font-weight:600;width:2em}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--field);margin:0}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;min-height:44px;border:0;background:var(--bg);color:var(--ink);font:600 16px Barlow;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--field);color:var(--fieldInk)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{text-align:right;font-size:14px;color:var(--mute);font-weight:600;padding:8px;border-bottom:1px solid var(--line)}
+td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--panel)}
+tr.rec td{background:color-mix(in srgb,var(--green) 22%,transparent);font-weight:600}
+tr.sel td:first-child{box-shadow:inset 4px 0 var(--red)}
+tr.off{opacity:.45}
+.st{font-size:14px}
+.st.bad{color:var(--red)}.st.mid{color:var(--amber)}.st.ok{color:var(--mute)}
+.sum{margin:18px 0 0;padding:0;list-style:none;font-size:15px}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.sum li span:last-child{font-weight:600;white-space:nowrap;text-align:right}
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.bag{display:flex;flex-wrap:wrap;gap:8px}
+.bag button{min-height:44px;min-width:58px;padding:0 12px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--mute);font:600 15px Barlow;cursor:pointer;text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mute) 60%,transparent)}
+.bag button[aria-pressed=true]{background:var(--field);border-color:var(--field);color:var(--fieldInk);text-decoration:none}
+.bag+.hint{margin:8px 0 14px}
+.clubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.club{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:4px 8px;background:var(--bg)}
+.club input[type=checkbox]{width:20px;height:20px;accent-color:var(--field)}
+.club span{flex:1;font-weight:600;font-size:15px}
+.club input[type=number]{width:64px;min-height:36px;padding:4px 6px;font-size:16px}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 15px Barlow;cursor:pointer;margin-top:10px}
+.how{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px 40px;border-top:1px solid var(--line);padding-top:28px}
+.how p{margin:0 0 10px;max-width:62ch}
+.how h2{font-size:22px}
+.langbar{display:flex;justify-content:flex-end;margin:-8px 0 12px}
+.seg.small{border-color:#ffffff40}
+.seg.small button{min-height:36px;padding:0 14px;font-size:14px;background:transparent;color:var(--fieldInk)}
+.seg.small button+button{border-left-color:#ffffff40}
+.seg.small button[aria-pressed=true]{background:var(--fieldInk);color:var(--field)}
+.ratio{display:flex;gap:3px;margin:10px 0 4px;height:16px}
+.ratio i{flex:1;border-radius:3px;background:var(--green)}
+.ratio i.c{background:var(--field)}
+@media(max-width:820px){main.wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.res{text-align:left;width:100%}.top{align-items:flex-start}table{font-size:14px}th,td{padding:8px 4px}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <div class="langbar"><div class="seg small" id="langs"><button data-l="sv" lang="sv">Svenska</button><button data-l="en" lang="en">English</button></div></div>
+    <div class="top">
+      <div>
+        <h1>Rule of 12</h1>
+        <p class="lede" data-t="lede"></p>
+      </div>
+      <div class="res" aria-live="polite">
+        <div class="big" id="rClub"></div>
+        <div class="sub" id="rLine"></div>
+        <div class="warn" id="rWarn"></div>
+      </div>
+    </div>
+    <div class="fig" id="fig"><svg id="svg" role="img"></svg></div>
+  </div>
+</header>
+
+<div class="band">
+<main class="wrap">
+  <section>
+    <h2 data-t="hSit"></h2>
+    <div class="panel">
+      <div class="row"><div class="lab" data-t="unit"></div>
+        <div class="seg" id="units"><button data-u="yd">Yards</button><button data-u="ft">Feet</button><button data-u="m" data-t="meter"></button></div>
+      </div>
+      <div class="two row">
+        <div><label for="iEdge" data-t="edge"></label><div class="num"><input type="number" id="iEdge" min="0" inputmode="decimal"><span class="u"></span></div></div>
+        <div><label for="iPin" data-t="pin"></label><div class="num"><input type="number" id="iPin" min="0" inputmode="decimal"><span class="u"></span></div></div>
+      </div>
+      <div class="row"><label for="iOff" data-t="off"></label><div class="num"><input type="number" id="iOff" min="0" inputmode="decimal"><span class="u"></span></div>
+        <p class="hint" data-t="offH"></p></div>
+      <div class="row"><label for="iStimp"><span data-t="stimp"></span> <output id="oStimp"></output></label><input type="range" id="iStimp" min="6" max="14" step="0.5"></div>
+      <div class="row"><label for="iSlope"><span data-t="slope"></span> <output id="oSlope"></output></label><input type="range" id="iSlope" min="-3" max="3" step="0.5">
+        <p class="hint" data-t="slopeH"></p></div>
+      <div class="row"><label for="iRef"><span data-t="ref"></span> <output id="oRef"></output></label><input type="range" id="iRef" min="7" max="12" step="0.5">
+        <p class="hint" data-t="refH"></p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="hBag"></h2>
+    <div class="bag" id="bag" role="group"></div>
+    <p class="hint" data-t="bagH"></p>
+    <div class="scroll"><table>
+      <thead><tr><th data-t="thClub"></th><th class="hide-s" data-t="thRule"></th><th data-t="thNow"></th><th data-t="thLand"></th><th data-t="thRoll"></th><th></th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+    <p class="hint" data-t="tblH"></p>
+    <ul class="sum" id="sum"></ul>
+    <details>
+      <summary data-t="edit"></summary>
+      <p class="hint" data-t="editH"></p>
+      <div class="clubs" id="clubs"></div>
+      <button class="btn" id="reset" data-t="reset"></button>
+    </details>
+  </section>
+</main>
+</div>
+
+<section class="band" style="padding-top:0">
+  <div class="how">
+    <div>
+      <h2 data-t="h1"></h2>
+      <p data-t="p1"></p>
+      <div class="ratio" aria-hidden="true"><i class="c"></i><i></i><i></i><i></i><i></i></div>
+      <p class="hint" data-t="p1h"></p>
+    </div>
+    <div>
+      <h2 data-t="h2"></h2>
+      <p data-t="p2"></p>
+    </div>
+    <div>
+      <h2 data-t="h3"></h2>
+      <p data-t="p3"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const U={yd:{f:.9144,s:'yd',step:.5},ft:{f:.3048,s:'ft',step:1},m:{f:1,s:'m',step:.5}};
+const L={
+sv:{lede:'Paul Runyans chippingmetod. 12 minus klubbans nummer ger hur många delar bollen rullar för varje del den flyger.',
+hSit:'Läget',unit:'Enhet',meter:'Meter',edge:'Boll till greenkant',pin:'Greenkant till flagga',off:'Landa in på greenen',
+offH:'Runyan valde en säker landningspunkt strax innanför kanten, ofta ett steg in.',stimp:'Stimp på greenen',slope:'Lutning mot flaggan',
+slopeH:'Plus är uppför, minus nedför.',ref:'Stimp som regeln gäller för',refH:'Kalibrera här: rullar dina chippar längre än regeln säger, sänk värdet.',
+hBag:'Min bag',bagH:'Tryck för att lägga i eller ta ur. Bara klubbor i bagen kan rekommenderas.',thClub:'Klubba',thRule:'Regel',thNow:'Kvot nu',thLand:'Landa',thRoll:'Rull',
+tblH:'Bara klubbor i bagen visas. Grönt är rekommendationen. Tryck på en rad för att rita den klubbans slag; tryck igen för att gå tillbaka. Landa räknas från bollen.',
+edit:'Ändra klubbnummer',editH:'Järnen räknas efter sitt nummer och PW som 10. Wedgarna följer loften: 56° räknas som 11, regelns vanliga SW, och varje grad däremellan som 0,1. Justera efter hur dina wedgar rullar.',reset:'Återställ allt',
+h1:'Regeln',p1:'Ta 12 minus klubbans nummer. Svaret är antalet delar rull för varje del flygning. Med järn-8 blir det 12 − 8 = 4: en femtedel flyg, fyra femtedelar rull.',
+p1h:'Järn-8: 1 del flyg, 4 delar rull.',h2:'Så används den',
+p2:'Välj landningspunkt strax in på greenen. Dela rullsträckan med flygsträckan och dra kvoten från 12. Det är klubbnumret. Samma lugna, pendlande slag varje gång; klubban gör jobbet.',
+h3:'Stimp och lutning',p3:'Rullen skalas med inbromsningen på greenen: a = v₀² / (2 · stimp) + g · lutning, där v₀ ≈ 1,83 m/s är bollens fart från stimpmätarens ramp. Snabbare green eller nedförslut ger längre rull och kräver en högre klubba. Modellen är en uppskattning; prova på övningsgreenen.',
+iron:n=>'Järn-'+n,flat:'plant',up:'uppför',down:'nedför',
+wBad:'Flaggan står före landningspunkten. Det här är ett lobb- eller pitchslag.',wNone:'Bagen är tom. Lägg i klubbor nedan.',
+wHigh:(c,d)=>`Ingen klubba i bagen stannar så snabbt. ${c} landar därför ${d} kortare än planerat.`,wLow:(c,d)=>`Ingen klubba i bagen rullar så långt. ${c} landar därför ${d} längre in än planerat.`,wShortPitch:' Den landar före greenen; överväg en pitch.',
+wShort:'Bollen landar före greenen med den här klubban.',wCap:'Nedförslutet är brantare än modellen hanterar.',picked:'valt',
+line:(c,i,r,q)=>`Landa <b>${c}</b> från bollen (${i}), rulla <b>${r}</b>. Kvot <b>1 : ${q}</b>`,into:d=>d+' in på greenen',before:d=>d+' före kanten',
+notBag:'ej i bag',short:'kort',near:'nära kant',sT:'Totalt till flaggan',sC:'Flyg till landningspunkten',sR:'Rull som behövs',sQ:'Kvot rull / flyg',
+sF:'Greenfaktor',sB:'Kvot på referensgreen',sN:'Klubbnummer',fCarry:'flyg',fRoll:'rull',fEdge:'greenkant',
+aria:'Slaget i profil: flygning till landningspunkten och rull till flaggan',inBag:'i bagen',num:'klubbnummer'},
+en:{lede:'Paul Runyan’s chipping method. 12 minus the club number tells you how many parts the ball rolls for every part it flies.',
+hSit:'The lie',unit:'Units',meter:'Metres',edge:'Ball to edge of green',pin:'Edge of green to pin',off:'Land onto the green',
+offH:'Runyan picked a safe landing spot just inside the edge, often one pace on.',stimp:'Green speed (Stimp)',slope:'Slope towards the pin',
+slopeH:'Plus is uphill, minus downhill.',ref:'Stimp the rule assumes',refH:'Calibrate here: if your chips roll further than the rule says, lower this value.',
+hBag:'My bag',bagH:'Tap to add or remove. Only clubs in the bag can be recommended.',thClub:'Club',thRule:'Rule',thNow:'Ratio now',thLand:'Land',thRoll:'Roll',
+tblH:'Only clubs in the bag are shown. Green is the recommendation. Tap a row to draw that club’s shot; tap again to go back. Landing distance is measured from the ball.',
+edit:'Edit club numbers',editH:'Irons count as their number and PW as 10. Wedges follow loft: 56° counts as 11, the rule’s usual SW, and each degree in between as 0.1. Adjust to how your wedges roll.',reset:'Reset everything',
+h1:'The rule',p1:'Take 12 minus the club number. The answer is the parts of roll for each part of carry. With an 8-iron it is 12 − 8 = 4: one fifth carry, four fifths roll.',
+p1h:'8-iron: 1 part carry, 4 parts roll.',h2:'How to use it',
+p2:'Pick a landing spot just onto the green. Divide the roll distance by the carry distance and subtract the ratio from 12. That is the club number. The same calm, pendulum stroke every time; the club does the work.',
+h3:'Stimp and slope',p3:'Roll scales with how hard the green slows the ball: a = v₀² / (2 · stimp) + g · slope, where v₀ ≈ 1.83 m/s is the ball speed off the Stimpmeter ramp. Faster greens or a downhill slope give more roll and call for a higher club. The model is an estimate; test it on the practice green.',
+iron:n=>n+'-iron',flat:'flat',up:'uphill',down:'downhill',
+wBad:'The pin is short of the landing spot. This is a lob or pitch shot.',wNone:'Your bag is empty. Add clubs below.',
+wHigh:(c,d)=>`No club in your bag stops that quickly, so the ${c} lands ${d} shorter than planned.`,wLow:(c,d)=>`No club in your bag rolls that far, so the ${c} lands ${d} further on than planned.`,wShortPitch:' It lands short of the green; consider a pitch.',
+wShort:'The ball lands short of the green with this club.',wCap:'The downslope is steeper than the model handles.',picked:'chosen',
+line:(c,i,r,q)=>`Land <b>${c}</b> from the ball (${i}), roll <b>${r}</b>. Ratio <b>1 : ${q}</b>`,into:d=>d+' onto the green',before:d=>d+' short of the edge',
+notBag:'not in bag',short:'short',near:'near edge',sT:'Total to the pin',sC:'Carry to landing spot',sR:'Roll needed',sQ:'Ratio roll / carry',
+sF:'Green factor',sB:'Ratio on reference green',sN:'Club number',fCarry:'carry',fRoll:'roll',fEdge:'edge of green',
+aria:'The shot in profile: carry to the landing spot and roll to the pin',inBag:'in the bag',num:'club number'}};
+const CLUBS=[['3i',3,false],['4i',4,false],['5i',5,true],['6i',6,true],['7i',7,true],['8i',8,true],['9i',9,true],['pw',10,true],['50',10.4,true],['52',10.6,true],['54',10.8,true],['56',11,true],['60',11.4,true]];
+const DEF=()=>({lang:'sv',unit:'yd',edge:4*.9144,pin:14*.9144,off:1*.9144,stimp:10,ref:10,slope:0,clubs:CLUBS.map(c=>({k:c[0],n:c[1],on:c[2]})),pick:null});
+let S=DEF();
+try{const j=JSON.parse(localStorage.getItem('rule12')||'null');if(j&&j.clubs){const old=j.clubs;S={...S,...j,clubs:S.clubs.map(c=>{const o=old.find(x=>x.k===c.k);return o?{...c,n:o.n,on:o.on}:c})}}}catch(e){}
+if(!L[S.lang])S.lang='sv';
+const save=()=>{try{localStorage.setItem('rule12',JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const t=()=>L[S.lang];
+const cname=c=>/^\di$/.test(c.k)?t().iron(c.k[0]):/^\d+$/.test(c.k)?c.k+'°':c.k.toUpperCase();
+const nf=(v,d=1)=>v.toLocaleString(S.lang==='sv'?'sv-SE':'en-GB',{maximumFractionDigits:d,minimumFractionDigits:0});
+const du=m=>m/U[S.unit].f;
+const fm=m=>nf(du(m),S.unit==='ft'?0:1)+' '+U[S.unit].s;
+const V0=1.83,G=9.81;
+
+function calc(){
+  const T=S.edge+S.pin, C0=S.edge+S.off;
+  const aRef=V0*V0/(2*S.ref*.3048);
+  let a=V0*V0/(2*S.stimp*.3048)+G*S.slope/100;
+  const capped=a<aRef*.2; if(capped)a=aRef*.2;
+  const f=aRef/a;
+  const rReq=(T-C0)/C0, rBase=rReq/f, nReq=12-rBase;
+  const rows=S.clubs.map(c=>{const r=Math.max(12-c.n,0),re=r*f,carry=T/(1+re);
+    const st=carry<S.edge-1e-6?'bad':carry<S.edge+S.off*.5?'mid':'ok';
+    return {...c,name:cname(c),r,re,carry,roll:T-carry,st}});
+  const on=rows.filter(r=>r.on);
+  let pool=on.filter(r=>r.st!=='bad'), rec=null;
+  if(!pool.length)pool=on;
+  for(const r of pool)if(!rec||Math.abs(r.n-nReq)<Math.abs(rec.n-nReq))rec=r;
+  return {T,C0,f,rReq,rBase,nReq,rows,rec,capped,bad:S.off>=S.pin};
+}
+
+function syncInputs(){
+  const u=U[S.unit], l=t();
+  document.documentElement.lang=S.lang;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=l[e.dataset.t]);
+  $('svg').setAttribute('aria-label',l.aria);
+  document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.lang));
+  document.querySelectorAll('#units button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===S.unit));
+  document.querySelectorAll('.u').forEach(e=>e.textContent=u.s);
+  for(const [id,k] of [['iEdge','edge'],['iPin','pin'],['iOff','off']]){const e=$(id);e.step=u.step;if(document.activeElement!==e)e.value=+du(S[k]).toFixed(S.unit==='ft'?0:1)}
+  $('iStimp').value=S.stimp;$('iSlope').value=S.slope;$('iRef').value=S.ref;
+  $('bag').setAttribute('aria-label',l.hBag);
+  $('bag').innerHTML=S.clubs.map((c,i)=>`<button data-i="${i}" aria-pressed="${c.on}">${cname(c)}</button>`).join('');
+  $('clubs').innerHTML=S.clubs.map((c,i)=>{const nm=cname(c);return `<div class="club"><span>${nm}</span><input type="number" id="cN${i}" data-i="${i}" step="0.1" min="1" max="11.9" value="${c.n}" aria-label="${nm} ${l.num}"></div>`}).join('');
+}
+
+let R, shown, anim=null;
+function render(){
+  R=calc();const l=t();
+  shown=(S.pick&&R.rows.find(r=>r.k===S.pick&&r.on))||R.rec;
+  const slopeTxt=(S.slope>0?'+':'−')+nf(Math.abs(S.slope))+' %';
+  $('oStimp').textContent=nf(S.stimp);
+  $('oSlope').textContent=S.slope===0?l.flat:slopeTxt+' '+(S.slope>0?l.up:l.down);
+  $('oRef').textContent=nf(S.ref);
+  let warn='';
+  if(R.bad)warn=l.wBad;
+  else if(!shown)warn=l.wNone;
+  else{const ns=R.rows.filter(r=>r.on).map(r=>r.n),d=shown.carry-R.C0,big=Math.abs(d)>=.3;
+    if(shown===R.rec&&R.nReq>Math.max(...ns)&&big)warn=l.wHigh(shown.name,fm(-d))+(shown.st==='bad'?l.wShortPitch:'');
+    else if(shown===R.rec&&R.nReq<Math.min(...ns)&&big)warn=l.wLow(shown.name,fm(d));
+    else if(shown.st==='bad')warn=l.wShort;}
+  if(R.capped)warn+=' '+l.wCap;
+  $('rWarn').textContent=warn.trim();
+  if(shown&&!R.bad){
+    $('rClub').innerHTML=shown.name+(shown!==R.rec?`<small>${l.picked}</small>`:'');
+    const into=shown.carry-S.edge;
+    $('rLine').innerHTML=l.line(fm(shown.carry),into>=0?l.into(fm(into)):l.before(fm(-into)),fm(shown.roll),nf(shown.re));
+  }else{$('rClub').textContent=R.bad?'Pitch':'–';$('rLine').textContent=''}
+  $('tb').innerHTML=R.rows.filter(r=>r.on).map(r=>`<tr data-k="${r.k}" class="${r.on?'':'off'} ${R.rec&&r.k===R.rec.k?'rec':''} ${shown&&r.k===shown.k&&shown!==R.rec?'sel':''}"><td>${r.name}</td><td class="hide-s">1 : ${nf(r.r)}</td><td>1 : ${nf(r.re)}</td><td>${fm(r.carry)}</td><td>${fm(r.roll)}</td><td class="st ${r.st}">${!r.on?l.notBag:r.st==='bad'?l.short:r.st==='mid'?l.near:''}</td></tr>`).join('');
+  const f=R.f;
+  $('sum').innerHTML=R.bad?'':[
+    [l.sT,fm(R.T)],
+    [l.sC,fm(R.C0)],
+    [l.sR,fm(R.T-R.C0)],
+    [l.sQ,nf(R.rReq,2)],
+    [`${l.sF} (stimp ${nf(S.stimp)}${S.slope?', '+slopeTxt:''})`,'× '+nf(f,2)],
+    [l.sB,nf(R.rReq,2)+' / '+nf(f,2)+' = '+nf(R.rBase,2)],
+    [l.sN,'12 − '+nf(R.rBase,2)+' = '+nf(R.nReq,1)],
+  ].map(x=>`<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join('');
+  syncInputs();save();draw(true);
+}
+
+const svg=$('svg');
+let geo=null;
+function draw(play){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!R)return;
+  const T=R.T, ml=Math.max(28,W*.05), mr=Math.max(40,W*.07), base=H-56;
+  const sx=(W-ml-mr)/(T*1.06), X=d=>ml+d*sx;
+  const tilt=Math.max(-.18,Math.min(.18,S.slope/100*6));
+  const Y=d=>d<=S.edge?base:base-(d-S.edge)*sx*tilt;
+  const xe=X(S.edge), end=T*1.06;
+  const c=shown&&!R.bad?shown:null, carry=c?c.carry:R.C0, n=c?c.n:9;
+  const peak=Math.min(H*.62,(carry*sx)*(.16+.05*(n-5)));
+  const x0=X(0),y0=base,x1=X(carry),y1=Y(carry),xc=(x0+x1)/2,yc=Math.min(y0,y1)-peak*2;
+  const xp=X(T),yp=Y(T);
+  const fl=S.unit==='ft'?0:1;
+  const gl=`${xe},${base} ${X(end)},${Y(end)} ${X(end)},${H} ${xe},${H}`;
+  const rough=Array.from({length:Math.ceil(xe/7)},(_,i)=>`<path d="M${4+i*7} ${base} l-2 -5 M${4+i*7} ${base} l2 -6" stroke="var(--fringe)" stroke-width="1.6"/>`).join('');
+  const stripes=Array.from({length:12},(_,i)=>{const a=S.edge+i*(end-S.edge)/12,b=S.edge+(i+.5)*(end-S.edge)/12;return `<polygon points="${X(a)},${Y(a)} ${X(b)},${Y(b)} ${X(b)},${H} ${X(a)},${H}" fill="var(--green2)" opacity=".5"/>`}).join('');
+  const lx=(x0+x1)/2, ly=Math.max(18,(y0+2*yc+y1)/4-12);
+  const rx=(x1+xp)/2;
+  const showLab=W>=420;
+  svg.innerHTML=`
+  <rect x="0" y="${base}" width="${xe}" height="${H-base}" fill="var(--fringe)"/>${rough}
+  <polygon points="${gl}" fill="var(--green)"/>${stripes}
+  <line x1="${xe}" y1="${base-8}" x2="${xe}" y2="${H}" stroke="var(--ink)" stroke-opacity=".35" stroke-dasharray="3 3"/>
+  ${c?`<path d="M${x0} ${y0} Q${xc} ${yc} ${x1} ${y1}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <line x1="${x1}" y1="${y1}" x2="${xp}" y2="${yp}" stroke="#fff" stroke-width="3" stroke-dasharray="10 6" stroke-linecap="round"/>
+  <ellipse cx="${x1}" cy="${y1}" rx="9" ry="3" fill="none" stroke="var(--red)" stroke-width="2.5"/>`:''}
+  <ellipse cx="${xp}" cy="${yp+1}" rx="7" ry="2.5" fill="#0b1a10"/>
+  <line x1="${xp}" y1="${yp}" x2="${xp}" y2="${yp-Math.min(110,H*.5)}" stroke="var(--ink)" stroke-width="2.5"/>
+  <path d="M${xp} ${yp-Math.min(110,H*.5)} l30 9 l-30 9z" fill="var(--red)"/>
+  <circle id="ball" cx="${x0}" cy="${y0-5}" r="5" fill="#fff" stroke="#0b1a10" stroke-width="1.2"/>
+  ${c?`<text x="${lx}" y="${ly}" text-anchor="middle">${t().fCarry} ${nf(du(carry),fl)}</text>
+  <text x="${rx}" y="${(y1+yp)/2+28}" text-anchor="middle">${t().fRoll} ${nf(du(c.roll),fl)} ${U[S.unit].s}</text>`:''}
+  ${showLab?`<text x="${xe+6}" y="${H-10}" style="font-size:14px">${t().fEdge}</text>`:''}
+  <text x="${Math.min(xp,W-8)}" y="${H-10}" text-anchor="end" style="font-size:14px">${fm(T)}</text>`;
+  geo=c?{x0,y0,xc,yc,x1,y1,xp,yp}:null;
+  if(play)fly();
+}
+function fly(){
+  if(anim)cancelAnimationFrame(anim);
+  const b=$('ball');if(!geo||!b)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){b.setAttribute('cx',geo.xp);b.setAttribute('cy',geo.yp-5);return}
+  const g=geo,t0=performance.now(),d1=650,d2=900;
+  const step=t=>{const e=t-t0;let x,y;
+    if(e<d1){const u=e/d1;x=(1-u)**2*g.x0+2*(1-u)*u*g.xc+u*u*g.x1;y=(1-u)**2*g.y0+2*(1-u)*u*g.yc+u*u*g.y1}
+    else{const u=Math.min(1,(e-d1)/d2),k=1-(1-u)**2;x=g.x1+(g.xp-g.x1)*k;y=g.y1+(g.yp-g.y1)*k}
+    b.setAttribute('cx',x);b.setAttribute('cy',y-5);
+    if(e<d1+d2)anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step);
+}
+const ro=new ResizeObserver(()=>draw(false));ro.observe($('fig'));
+
+let tmr;
+const later=()=>{clearTimeout(tmr);tmr=setTimeout(render,250)};
+$('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.lang=b.dataset.l;render()}});
+$('units').addEventListener('click',e=>{const u=e.target.closest('button');if(u){S.unit=u.dataset.u;render()}});
+for(const [id,k] of [['iEdge','edge'],['iPin','pin'],['iOff','off']])
+  $(id).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(isFinite(v)&&v>=0){S[k]=v*U[S.unit].f;later()}});
+for(const [id,k] of [['iStimp','stimp'],['iSlope','slope'],['iRef','ref']])
+  $(id).addEventListener('input',e=>{S[k]=+e.target.value;render()});
+$('tb').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;const k=tr.dataset.k;S.pick=(S.pick===k||(R.rec&&R.rec.k===k))?null:k;render()});
+$('bag').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=S.clubs[b.dataset.i];c.on=!c.on;if(!c.on&&S.pick===c.k)S.pick=null;render();const nb=$('bag').querySelector(`[data-i="${b.dataset.i}"]`);if(nb)nb.focus()});
+$('clubs').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;const c=S.clubs[i];
+  const v=parseFloat(e.target.value);if(isFinite(v)&&v>0&&v<12)c.n=v;render()});
+$('reset').addEventListener('click',()=>{S=DEF();render()});
+render();
+}
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rule of 12</title>
-<meta name="claude:search" content="En chippingkalkylator på svenska och engelska, byggd på Paul Runyans Rule of 12: ange avstånd till greenkant och flagga, landningspunkt, stimphastighet och lutning, och få rekommenderad klubba med var bollen ska landa och hur långt den rullar. Visar slaget i profil över en grön green med flagga, en tabell över klubborna i den egna bagen, som man väljer själv och uträkningen steg för steg. Enheter i yards, feet, meter eller egna steg.">
+<meta name="claude:search" content="En chippingkalkylator på svenska och engelska, byggd på Paul Runyans Rule of 12: ange avstånd till greenkant och flagga, landningspunkt, stimphastighet och lutning, och få rekommenderad klubba med var bollen ska landa och hur långt den rullar. Visar slaget i profil över en grön green med flagga, en tabell över klubborna i den egna bagen, som man väljer själv och uträkningen steg för steg. Avstånd i egna steg, meter eller fot, och inställningarna sparas i webbläsaren.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -122,7 +122,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
     <h2 data-t="hSit"></h2>
     <div class="panel">
       <div class="row"><div class="lab" data-t="unit"></div>
-        <div class="seg" id="units"><button data-u="yd">Yards</button><button data-u="ft">Feet</button><button data-u="m" data-t="meter"></button><button data-u="st" data-t="paces"></button></div>
+        <div class="seg" id="units"><button data-u="st" data-t="paces"></button><button data-u="m" data-t="meter"></button><button data-u="ft" data-t="feet"></button></div>
       </div>
       <div class="row" id="paceRow" hidden><label for="iPace"><span data-t="pace"></span> <output id="oPace"></output></label><div class="num"><input type="number" id="iPace" min="40" max="150" step="1" inputmode="numeric"><span class="u2">cm</span></div>
         <p class="hint" data-t="paceH"></p></div>
@@ -181,10 +181,10 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 
 <script>
 {
-const U={yd:{f:.9144,s:'yd',step:.5},ft:{f:.3048,s:'ft',step:1},m:{f:1,s:'m',step:.5},st:{get f(){return S.pace},s:'',step:.5}};
+const U={ft:{f:.3048,s:'ft',step:1},m:{f:1,s:'m',step:.5},st:{get f(){return S.pace},s:'',step:.5}};
 const L={
 sv:{lede:'Paul Runyans chippingmetod. 12 minus klubbans nummer ger hur många delar bollen rullar för varje del den flyger.',
-hSit:'Läget',unit:'Enhet',meter:'Meter',paces:'Steg',paceU:'steg',pace:'Min steglängd',paceH:'Runyan stegade upp avstånden. Mät ditt steg en gång: gå tio vanliga steg, mät sträckan och dela med tio.',edge:'Boll till greenkant',pin:'Greenkant till flagga',off:'Landa in på greenen',
+hSit:'Läget',unit:'Enhet',meter:'Meter',feet:'Fot',paces:'Steg',paceU:'steg',pace:'Min steglängd',paceH:'Runyan stegade upp avstånden. Mät ditt steg en gång: gå tio vanliga steg, mät sträckan och dela med tio.',edge:'Boll till greenkant',pin:'Greenkant till flagga',off:'Landa in på greenen',
 offH:'Runyan valde en säker landningspunkt strax innanför kanten, ofta ett steg in.',stimp:'Stimp på greenen',slope:'Lutning mot flaggan',
 slopeH:'Plus är uppför, minus nedför.',ref:'Stimp som regeln gäller för',refH:'Kalibrera här: rullar dina chippar längre än regeln säger, sänk värdet.',
 hBag:'Min bag',bagH:'Tryck för att lägga i eller ta ur. Bara klubbor i bagen kan rekommenderas.',thClub:'Klubba',thRule:'Regel',thNow:'Kvot nu',thLand:'Landa',thRoll:'Rull',
@@ -203,7 +203,7 @@ notBag:'ej i bag',short:'kort',near:'nära kant',sT:'Totalt till flaggan',sC:'Fl
 sF:'Greenfaktor',sB:'Kvot på referensgreen',sN:'Klubbnummer',fCarry:'flyg',fRoll:'rull',fEdge:'greenkant',
 aria:'Slaget i profil: flygning till landningspunkten och rull till flaggan',inBag:'i bagen',num:'klubbnummer'},
 en:{lede:'Paul Runyan’s chipping method. 12 minus the club number tells you how many parts the ball rolls for every part it flies.',
-hSit:'The lie',unit:'Units',meter:'Metres',paces:'Paces',paceU:'paces',pace:'My pace length',paceH:'Runyan paced off his distances. Measure your pace once: walk ten normal paces, measure the distance and divide by ten.',edge:'Ball to edge of green',pin:'Edge of green to pin',off:'Land onto the green',
+hSit:'The lie',unit:'Units',meter:'Metres',feet:'Feet',paces:'Paces',paceU:'paces',pace:'My pace length',paceH:'Runyan paced off his distances. Measure your pace once: walk ten normal paces, measure the distance and divide by ten.',edge:'Ball to edge of green',pin:'Edge of green to pin',off:'Land onto the green',
 offH:'Runyan picked a safe landing spot just inside the edge, often one pace on.',stimp:'Green speed (Stimp)',slope:'Slope towards the pin',
 slopeH:'Plus is uphill, minus downhill.',ref:'Stimp the rule assumes',refH:'Calibrate here: if your chips roll further than the rule says, lower this value.',
 hBag:'My bag',bagH:'Tap to add or remove. Only clubs in the bag can be recommended.',thClub:'Club',thRule:'Rule',thNow:'Ratio now',thLand:'Land',thRoll:'Roll',
@@ -222,10 +222,11 @@ notBag:'not in bag',short:'short',near:'near edge',sT:'Total to the pin',sC:'Car
 sF:'Green factor',sB:'Ratio on reference green',sN:'Club number',fCarry:'carry',fRoll:'roll',fEdge:'edge of green',
 aria:'The shot in profile: carry to the landing spot and roll to the pin',inBag:'in the bag',num:'club number'}};
 const CLUBS=[['3i',3,false],['4i',4,false],['5i',5,true],['6i',6,true],['7i',7,true],['8i',8,true],['9i',9,true],['pw',10,true],['50',10.4,true],['52',10.6,true],['54',10.8,true],['56',11,true],['60',11.4,true]];
-const DEF=()=>({lang:'sv',unit:'yd',edge:4*.9144,pin:14*.9144,off:1*.9144,stimp:10,ref:10,slope:0,pace:.9,clubs:CLUBS.map(c=>({k:c[0],n:c[1],on:c[2]})),pick:null});
+const DEF=()=>({lang:'sv',unit:'st',edge:4*.9,pin:14*.9,off:1*.9,stimp:10,ref:10,slope:0,pace:.9,clubs:CLUBS.map(c=>({k:c[0],n:c[1],on:c[2]})),pick:null});
 let S=DEF();
 try{const j=JSON.parse(localStorage.getItem('rule12')||'null');if(j&&j.clubs){const old=j.clubs;S={...S,...j,clubs:S.clubs.map(c=>{const o=old.find(x=>x.k===c.k);return o?{...c,n:o.n,on:o.on}:c})}}}catch(e){}
 if(!L[S.lang])S.lang='sv';
+if(!U[S.unit])S.unit='m';
 const save=()=>{try{localStorage.setItem('rule12',JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const t=()=>L[S.lang];
@@ -263,7 +264,7 @@ function syncInputs(){
   document.querySelectorAll('.u').forEach(e=>e.textContent=us());
   $('paceRow').hidden=S.unit!=='st';
   if(document.activeElement!==$('iPace'))$('iPace').value=Math.round(S.pace*100);
-  $('oPace').textContent=S.lang==='sv'?'':'≈ '+nf(S.pace/.9144,2)+' yd';
+  $('oPace').textContent=S.lang==='sv'?'':'≈ '+nf(S.pace/.3048,1)+' ft';
   for(const [id,k] of [['iEdge','edge'],['iPin','pin'],['iOff','off']]){const e=$(id);e.step=u.step;if(document.activeElement!==e)e.value=+du(S[k]).toFixed(S.unit==='ft'?0:1)}
   $('iStimp').value=S.stimp;$('iSlope').value=S.slope;$('iRef').value=S.ref;
   $('bag').setAttribute('aria-label',l.hBag);

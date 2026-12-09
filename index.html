@@ -2,9 +2,17 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rule of 12</title>
-<meta name="claude:search" content="En chippingkalkylator på svenska och engelska, byggd på Paul Runyans Rule of 12: ange avstånd till greenkant och flagga, landningspunkt, stimphastighet och lutning, och få rekommenderad klubba med var bollen ska landa och hur långt den rullar. Visar slaget i profil över en grön green med flagga, en tabell över klubborna i den egna bagen, som man väljer själv och uträkningen steg för steg. Avstånd i egna steg, meter eller fot, och inställningarna sparas i webbläsaren.">
+<meta name="claude:search" content="En chippingkalkylator på svenska och engelska, byggd på Paul Runyans Rule of 12: ange avstånd till greenkant och flagga, landningspunkt, stimphastighet och lutning, och få rekommenderad klubba med var bollen ska landa och hur långt den rullar. Visar slaget i profil över en grön green med flagga, en tabell över klubborna i den egna bagen, som man väljer själv och uträkningen steg för steg. Avstånd i egna steg, meter eller fot, och inställningarna sparas i webbläsaren. Kan installeras på hemskärmen och fungerar offline.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e5a36">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rule of 12">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -19,9 +27,10 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body>.band:last-of-type{padding-bottom:max(clamp(24px,4vw,48px),env(safe-area-inset-bottom,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-.hero{background:var(--field);color:var(--fieldInk);padding-bottom:0}
+.hero{background:var(--field);color:var(--fieldInk);padding-bottom:0;padding-top:max(clamp(24px,4vw,48px),calc(env(safe-area-inset-top,0px) + 12px))}
 .top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between}
 h1,h2,.big,.fig text{font-family:"Barlow Condensed",Barlow,sans-serif}
 h1{font-size:clamp(36px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700}
@@ -377,6 +386,9 @@ $('clubs').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)r
 $('reset').addEventListener('click',()=>{S=DEF();render()});
 render();
 }
+</script>
+<script>
+if('serviceWorker' in navigator&&window.isSecureContext&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>

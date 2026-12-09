@@ -22,6 +22,15 @@ a = v₀² / (2 · stimp) + g · lutning, med v₀ ≈ 1,83 m/s (bollens fart fr
 
 Rullfaktorn är a(referensstimp, plant) / a(aktuell green). Det är en uppskattning; kalibrera på övningsgreenen.
 
+## Installera på hemskärmen
+
+Appen är en PWA (progressiv webbapp): den får en egen ikon, öppnas i helskärm och fungerar utan uppkoppling.
+
+- **iPhone (Safari):** öppna https://fredrikakerlind-swe.github.io/rule-of-12/, tryck på Dela → *Lägg till på hemskärmen*.
+- **Android (Chrome):** öppna adressen, tryck på ⋮ → *Installera app* (eller *Lägg till på startskärmen*).
+
+Uppdateringar hämtas i bakgrunden och syns nästa gång appen startas.
+
 ## Köra
 
 Allt ligger i `index.html` utan byggsteg. Öppna filen i en webbläsare, eller publicera mappen med valfri statisk hosting (t.ex. GitHub Pages).

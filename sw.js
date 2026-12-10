@@ -1,6 +1,6 @@
 // Serves the app from cache so it works offline on the course, and refreshes
 // the cache in the background so the next launch gets the latest version.
-const CACHE = 'rule12-v1';
+const CACHE = 'rule12-v2';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

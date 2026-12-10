@@ -24,7 +24,7 @@
    LAYOUT green band: title + big club result, profile drawing full width beneath; then inputs | club table; phone: title, result, picture, inputs, table */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1a12);--ink:light-dark(#0f1f17,#e6f2ea);--mute:light-dark(#4d6157,#9db5a7);--field:light-dark(#0e5a36,#0d3b25);--fieldInk:#f2fbf5;--fieldMute:#b9dcc7;--sky:light-dark(#e3f3e6,#123524);--green:light-dark(#5fb35a,#3f8c45);--green2:light-dark(#79c66f,#4fa055);--fringe:light-dark(#3f8a3f,#2d6a33);--soil:light-dark(#c9b38a,#5a4b33);--panel:light-dark(#f2f8f3,#10261b);--line:light-dark(#cfe0d4,#24452f);--red:#e63b2e;--amber:light-dark(#b7791f,#e0a84a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}

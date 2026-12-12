@@ -31,6 +31,10 @@ Appen är en PWA (progressiv webbapp): den får en egen ikon, öppnas i helskär
 
 Uppdateringar hämtas i bakgrunden och syns nästa gång appen startas.
 
+## Apple Watch
+
+Det finns även en fristående app för Apple Watch i mappen [`watch/`](watch/), skriven i SwiftUI med samma uträkning. Se [watch/README.md](watch/README.md) för hur den byggs och installeras med Xcode.
+
 ## Köra
 
 Allt ligger i `index.html` utan byggsteg. Öppna filen i en webbläsare, eller publicera mappen med valfri statisk hosting (t.ex. GitHub Pages).

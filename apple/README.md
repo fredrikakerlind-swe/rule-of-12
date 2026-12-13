@@ -9,10 +9,12 @@ En iPhone-app och en Apple Watch-app i samma Xcode-projekt, skrivna i SwiftUI me
 
 | Mapp | Innehåll | Mål i Xcode |
 |---|---|---|
+| `RuleOf12.xcodeproj` | Xcode-projektet | |
 | `Shared/` | `Rule12.swift` (regeln, inställningar, texter), `Store.swift` (sparar och synkar), `Sync.swift` (Watch Connectivity), `ProfileBar.swift` (remsan som visar slaget) | båda |
-| `iPhone/` | `PhoneApp.swift`, `PhoneView.swift` | RuleOf12 |
-| `Watch/` | `WatchApp.swift`, `ContentView.swift` | RuleOf12 Watch App |
-| | `AppIcon-iPhone-1024.png`, `AppIcon-Watch-1024.png` | ikonerna |
+| `iPhone/` | `PhoneApp.swift`, `PhoneView.swift`, ikon i `Assets.xcassets` | RuleOf12 |
+| `Watch/` | `WatchApp.swift`, `ContentView.swift`, ikon i `Assets.xcassets` | RuleOf12 Watch App |
+
+Mapparna är synkade i Xcode: en fil som läggs i en mapp kommer automatiskt med i rätt mål.
 
 ## Använda appen
 
@@ -27,54 +29,29 @@ En iPhone-app och en Apple Watch-app i samma Xcode-projekt, skrivna i SwiftUI me
 
 ## Bygga och installera
 
-Du behöver en Mac med Xcode 15 eller senare, ett Apple-utvecklarkonto, en iPhone och en Apple Watch som är ihopparade.
+Du behöver Xcode 16 eller senare (projektet fungerar även med betaversioner), ett Apple-utvecklarkonto, en iPhone och en Apple Watch som är ihopparade.
 
-### 1. Hämta koden
+### 1. Hämta koden och öppna projektet
 
 I Terminal:
 
 ```
-git clone https://github.com/fredrikakerlind-swe/rule-of-12.git ~/Developer/rule-of-12
-open ~/Developer/rule-of-12/apple
+cd ~/Developer/rule-of-12
+git pull
+open apple/RuleOf12.xcodeproj
 ```
 
-### 2. Skapa projektet
+Har du inte klonat repot än: `git clone https://github.com/fredrikakerlind-swe/rule-of-12.git ~/Developer/rule-of-12` först.
 
-1. Xcode → **File → New → Project…**
-2. Fliken **watchOS** → **App** → **Next**.
-3. Fyll i:
-   - **Product Name:** `RuleOf12`
-   - **Team:** ditt utvecklarkonto
-   - **Organization Identifier:** till exempel `se.fredrik`
-   - Välj **Watch App with New Companion iOS App**
-   - Bocka ur **Include Tests**
-4. **Next** och spara i `~/Developer`.
+### 2. Välj ditt utvecklarkonto
 
-Projektet får två mappar i vänsterspalten: **RuleOf12** (iPhone) och **RuleOf12 Watch App** (klockan).
+1. Klicka på **RuleOf12** överst i vänsterspalten.
+2. Välj målet **RuleOf12**, fliken **Signing & Capabilities**, och välj ditt konto under **Team**.
+3. Gör samma sak för målet **RuleOf12 Watch App**.
 
-### 3. Ta bort mallens filer
+Om Xcode säger att bundle-id:t redan är upptaget: byt `com.fredrikakerlind` mot något eget under **Bundle Identifier** i båda målen. Klockans id måste börja med telefonens, följt av `.watchkitapp`.
 
-I båda mapparna: markera `ContentView.swift` och `RuleOf12App.swift`, högerklicka och välj **Delete → Move to Trash**. Totalt fyra filer.
-
-### 4. Lägg in de nya filerna
-
-Dra filerna från Finder in i Xcodes vänsterspalt. I rutan som dyker upp: bocka i **Copy items if needed** och välj mål enligt nedan.
-
-1. **De fyra filerna i `Shared/`:** dra dem till projektets översta rad (den blå ikonen **RuleOf12**). Bocka i **båda** målen: *RuleOf12* och *RuleOf12 Watch App*.
-2. **De två filerna i `iPhone/`:** dra dem till mappen **RuleOf12**. Bara målet *RuleOf12*.
-3. **De två filerna i `Watch/`:** dra dem till mappen **RuleOf12 Watch App**. Bara målet *RuleOf12 Watch App*.
-
-Kontrollera en delad fil: markera `Rule12.swift`, öppna högerspalten (**⌥⌘0**) och se att båda målen är ibockade under **Target Membership**.
-
-### 5. Ikoner och namn
-
-1. Mappen **RuleOf12** → **Assets** → **AppIcon**: dra in `AppIcon-iPhone-1024.png`.
-2. Mappen **RuleOf12 Watch App** → **Assets** → **AppIcon**: dra in `AppIcon-Watch-1024.png`.
-3. Klicka på projektet överst och gör för båda målen, fliken **General**: **Display Name:** `Rule of 12`.
-4. För målet **RuleOf12 Watch App**: se att **Supports Running Without iOS App Installation** är ibockat. Det gör att klockappen fungerar utan telefonen.
-5. Minimum: iOS 17.0 och watchOS 10.0 eller senare.
-
-### 6. Prova i simulatorn
+### 3. Prova i simulatorn
 
 Överst i Xcode väljer du schema och enhet:
 
@@ -83,7 +60,7 @@ Kontrollera en delad fil: markera `Rule12.swift`, öppna högerspalten (**⌥⌘
 
 Röda fel: öppna felistan med **⌘5** och kopiera texten.
 
-### 7. Installera på telefon och klocka
+### 4. Installera på telefon och klocka
 
 1. Koppla iPhonen till Macen med kabel och lås upp den.
 2. Slå på utvecklarläge:

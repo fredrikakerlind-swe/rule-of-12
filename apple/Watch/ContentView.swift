@@ -92,46 +92,6 @@ struct ShotPage: View {
     }
 }
 
-/// The shot seen from above as a strip: fringe, green, landing ring and flag.
-struct ProfileBar: View {
-    let total: Double
-    let edge: Double
-    let carry: Double
-
-    var body: some View {
-        GeometryReader { geo in
-            let w = geo.size.width
-            let span = max(total, 0.01)
-            let edgeX = CGFloat(min(max(edge / span, 0), 1)) * w
-            let landX = CGFloat(min(max(carry / span, 0), 1)) * w
-
-            ZStack(alignment: .leading) {
-                HStack(spacing: 0) {
-                    Rectangle()
-                        .fill(Color(red: 0.18, green: 0.42, blue: 0.2))
-                        .frame(width: edgeX)
-                    Rectangle()
-                        .fill(Color(red: 0.37, green: 0.70, blue: 0.35))
-                }
-                .clipShape(Capsule())
-
-                Circle()
-                    .strokeBorder(Color.red, lineWidth: 2)
-                    .frame(width: 10, height: 10)
-                    .offset(x: landX - 5)
-
-                Rectangle()
-                    .fill(Color.white)
-                    .frame(width: 2, height: 16)
-                    .offset(x: w - 2)
-            }
-            .frame(height: 16)
-        }
-        .frame(height: 16)
-        .accessibilityHidden(true)
-    }
-}
-
 // MARK: - Lie
 
 struct LiePage: View {

@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct RuleOf12App: App {
+struct WatchApp: App {
     @StateObject private var store = Store()
 
     var body: some Scene {

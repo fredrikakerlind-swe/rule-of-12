@@ -31,9 +31,9 @@ Appen är en PWA (progressiv webbapp): den får en egen ikon, öppnas i helskär
 
 Uppdateringar hämtas i bakgrunden och syns nästa gång appen startas.
 
-## Apple Watch
+## iPhone och Apple Watch
 
-Det finns även en fristående app för Apple Watch i mappen [`watch/`](watch/), skriven i SwiftUI med samma uträkning. Se [watch/README.md](watch/README.md) för hur den byggs och installeras med Xcode.
+Det finns även en riktig app för iPhone och Apple Watch i mappen [`apple/`](apple/), skriven i SwiftUI med samma uträkning. Klockappen fungerar utan telefonen, och inställningarna synkas mellan dem. Se [apple/README.md](apple/README.md) för hur den byggs och installeras med Xcode.
 
 ## Köra
 

@@ -290,6 +290,22 @@ struct Strings {
     var clubNumbersHint: String { t("12 − nummer = rull per del flyg. PW = 10, 56° = 11.", "12 − number = roll per part of carry. PW = 10, 56° = 11.") }
     var reset: String { t("Återställ allt", "Reset everything") }
 
+    // iPhone
+    var distances: String { t("Avstånd", "Distances") }
+    var toEdgeLong: String { t("Boll till greenkant", "Ball to edge of green") }
+    var toPinLong: String { t("Greenkant till flagga", "Edge of green to pin") }
+    var landOntoLong: String { t("Landa in på greenen", "Land onto the green") }
+    var done: String { t("Klar", "Done") }
+    var clubsInBag: String { t("Klubborna i bagen", "Clubs in the bag") }
+    var clubsFooter: String { t("Tryck på en klubba för att visa den. Grönt är rekommendationen.", "Tap a club to show it. Green is the recommendation.") }
+    var bagAndNumbers: String { t("Min bag och klubbnummer", "My bag and club numbers") }
+    var settingsFooter: String { t("Inställningarna synkas med klockan.", "Settings sync with the watch.") }
+    var ruleTitle: String { t("Regeln", "The rule") }
+    var ruleText: String {
+        t("Ta 12 minus klubbans nummer. Svaret är antalet delar rull för varje del flyg. Med järn-8 blir det 12 − 8 = 4: en del flyg, fyra delar rull. Stimp och lutning justerar rullen: snabbare green eller nedförslut ger längre rull.",
+          "Take 12 minus the club number. The answer is the parts of roll for each part of carry. With an 8-iron it is 12 − 8 = 4: one part carry, four parts roll. Stimp and slope adjust the roll: faster greens or a downhill slope give more roll.")
+    }
+
     func unitName(_ u: DistUnit) -> String {
         switch u {
         case .paces: return t("Steg", "Paces")
